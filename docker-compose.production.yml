@@ -1,0 +1,25 @@
+services:
+  mongo:
+    ports: 
+      - "27019:27017"
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "5002:5000"
+    environment:
+      - NODE_ENV=production
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_URL: http://localhost:5002
+    ports:
+      - "3000:80"
+    restart: always
